@@ -3,6 +3,13 @@ kind: Kustomization
 namespace: shop-prod
 resources:
   - ../../base
+images:
+  - name: backend
+    newName: image-registry.openshift-image-registry.svc:5000/shop-build/backend
+    newTag: v1
+  - name: frontend
+    newName: image-registry.openshift-image-registry.svc:5000/shop-build/frontend
+    newTag: v1
 replicas:
   - {name: users, count: 2}
   - {name: products, count: 2}

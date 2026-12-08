@@ -4,8 +4,3 @@ resources:
   - backends.yaml
   - frontend.yaml
   - route.yaml
-configMapGenerator:
-  - name: backend-code
-    files: [app.py]
-  - name: frontend-files
-    files: [default.conf, index.html]
