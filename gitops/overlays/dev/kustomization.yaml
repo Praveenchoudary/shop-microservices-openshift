@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shop-dev
+resources:
+  - ../../base
+replicas:
+  - {name: users, count: 1}
+  - {name: products, count: 1}
+  - {name: orders, count: 1}
